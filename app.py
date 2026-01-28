@@ -4,8 +4,17 @@ import joblib
 from sklearn.metrics.pairwise import cosine_similarity
 
 # ---------------- LOAD MODELS & DATA ---------------- #
-reg_model = joblib.load("models/rating_model.pkl")
-clf_model = joblib.load("models/visitmode_model.pkl")
+import gdown
+
+rating_url = "https://drive.google.com/uc?id=1U1KHretmtaC_Eie01xV2w7dMeADhFeiy"
+visit_url = "https://drive.google.com/uc?id=13yMEasUKftH0iLnDEklWmS-70vJI0RTt"
+
+reg_model = joblib.load("rating_model.pkl")
+clf_model = joblib.load("visitmode_model.pkl")
+
+gdown.download(rating_url, "rating_model.pkl", quiet=False)
+gdown.download(visit_url, "visitmode_model.pkl", quiet=False)
+
 df = pd.read_csv("data/tourism_master.csv")
 
 st.title("🌍 Tourism Experience Analytics System")
